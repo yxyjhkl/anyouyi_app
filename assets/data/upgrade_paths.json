@@ -1,0 +1,29 @@
+[
+  {
+    "pathName":"路径一：基础保障升级路径（独立版本）",
+    "description":"从入门到旗舰的独立版本升级路线",
+    "steps":[
+      {"order":1,"versionId":1,"action":"入门","newServices":"住院垫付+探视(含260元礼品)","audience":"基础保障需求"},
+      {"order":2,"versionId":5,"action":"升级","newServices":"+CAR-T/质重/特药靶向检测/国内特药/院外药","audience":"需要特疗保障"},
+      {"order":3,"versionId":6,"action":"升级","newServices":"+高级陪诊/手术安排/海外特药/一码直付/院后康复全项","audience":"全面高端保障"},
+      {"order":4,"versionId":9,"action":"升级","newServices":"+音视频问诊/全球急难/海外就医/臻享陪诊/高端直付","audience":"旗舰全面保障"}
+    ]
+  },
+  {
+    "pathName":"路径二：核保宽松路径（健康异常/慢病管理需求）",
+    "description":"核保宽松版本升级路线",
+    "steps":[
+      {"order":1,"versionId":7,"action":"入门","newServices":"+慢病管理(四师团队)+健康检测+住院探视","audience":"健康异常/慢病管理"},
+      {"order":2,"versionId":8,"action":"升级","newServices":"+高级陪诊/手术安排/高端直付/院后康复+质重6家医院","audience":"核保宽松+全面保障"}
+    ]
+  },
+  {
+    "pathName":"路径三：加享版补充路径（需搭配基础版）",
+    "description":"在基础版上叠加补充包的升级路线",
+    "steps":[
+      {"order":1,"baseVersionId":1,"addonVersionId":2,"action":"基础+补充","description":"基础8项+CAR-T/质重/特药/院外药","audience":"基础+特疗补充"},
+      {"order":2,"baseVersionId":1,"addonVersionId":3,"action":"基础+补充","description":"基础8项+高级陪诊/手术/直付/院后康复","audience":"基础+高端补充"},
+      {"order":3,"baseVersionId":1,"addonVersionId":4,"action":"基础+补充","description":"基础8项+音视频问诊/全球急难/海外就医/臻享陪诊/高端直付","audience":"基础+旗舰补充"}
+    ]
+  }
+]

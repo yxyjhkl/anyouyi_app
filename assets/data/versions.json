@@ -1,0 +1,11 @@
+[
+  {"id":1,"name":"惠享版","insuranceProduct":"平安e生保(惠享版)长期医疗保险","versionDate":"2025年9月版","scenarios":"3场景","benefitCount":8,"featuredService":"住院垫付+探视(含260元礼品)","targetAudience":"基础保障需求","upgradeOrder":1},
+  {"id":2,"name":"加享版-计划1","insuranceProduct":"平安e生保(加享版)医疗保险","versionDate":"2025年9月版","scenarios":"1场景(院中为主)","benefitCount":6,"featuredService":"特疗基础补充(CAR-T/质重/特药/院外药)","targetAudience":"搭配基础版补充特疗","upgradeOrder":2},
+  {"id":3,"name":"加享版-计划2","insuranceProduct":"平安e生保(加享版)医疗保险","versionDate":"2025年9月版","scenarios":"3场景","benefitCount":10,"featuredService":"+高级陪诊/手术安排/一码直付/院后康复","targetAudience":"搭配基础版补充高端","upgradeOrder":3},
+  {"id":4,"name":"加享版-计划3/4/5","insuranceProduct":"平安e生保(加享版)医疗保险","versionDate":"2025年9月版","scenarios":"3场景","benefitCount":14,"featuredService":"+音视频问诊/全球急难援助/海外就医/臻享高端陪诊/高端直付","targetAudience":"旗舰补充全面升级","upgradeOrder":4},
+  {"id":5,"name":"悦享版","insuranceProduct":"平安e生保(悦享版)医疗保险","versionDate":"未标注月份版","scenarios":"3场景","benefitCount":11,"featuredService":"+CAR-T/质重/特药/院外药","targetAudience":"标准保障需求","upgradeOrder":5},
+  {"id":6,"name":"尊享版","insuranceProduct":"平安e生保(尊享版)/平安安医保(尊享版)","versionDate":"2024年12月版","scenarios":"3场景","benefitCount":16,"featuredService":"+高级陪诊/手术安排/海外特药/直付/院后康复","targetAudience":"高端全面保障","upgradeOrder":6},
+  {"id":7,"name":"易核版","insuranceProduct":"平安安医保(易核26)医疗保险","versionDate":"2026年2月版","scenarios":"4场景","benefitCount":11,"featuredService":"+慢病管理+健康检测+住院探视","targetAudience":"核保宽松+健康管理","upgradeOrder":7},
+  {"id":8,"name":"尊享易核版","insuranceProduct":"平安安医保(尊享易核版)医疗保险","versionDate":"2026年4月版","scenarios":"4场景","benefitCount":18,"featuredService":"尊享全面服务+健康管理+健康检测","targetAudience":"核保宽松+高端全面","upgradeOrder":8},
+  {"id":9,"name":"颐享版","insuranceProduct":"平安e生保（颐享版）医疗保险","versionDate":"2025年9月版","scenarios":"3场景","benefitCount":20,"featuredService":"CAR-T/质重/特药/院外药/高端陪诊/手术安排/院后康复/音视频问诊/全球急难援助/海外就医/臻享高端陪诊/高端直付","targetAudience":"旗舰级全面权益","upgradeOrder":9}
+]

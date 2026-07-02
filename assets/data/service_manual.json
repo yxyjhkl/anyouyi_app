@@ -1,0 +1,238 @@
+{
+  "versions": {
+    "惠享版": {
+      "description": "基础医疗保障，覆盖院前-院中-院后核心就医场景",
+      "serviceScene": [
+        {
+          "scene": "院前就医",
+          "services": [
+            {"name": "在线问诊", "limit": "不限次", "content": "专科医生1V1在线医疗及健康专业咨询，可在线进行小病诊断、处方开药等服务", "standard": "服务时段：周一至周日全天；响应时效：60S内响应", "condition": ""}
+          ]
+        },
+        {
+          "scene": "院中治疗",
+          "services": [
+            {"name": "门诊预约协助", "limit": "1次/年", "content": "在客户健康出现异常需要线下检查或线下就医时，提供导医导诊，推荐符合客户病情的科室及医院，并协助预约副主任及以上级别专家门诊", "standard": "预约时段：周一到周日9:00-21:00；4个工作小时内首次致电；信息集齐后48小时内反馈", "condition": ""},
+            {"name": "就医陪诊", "limit": "1次/年", "content": "客户就诊当天陪诊人员全程陪伴客户，陪取号、陪就诊、陪缴费、陪检查、陪取药", "standard": "预约时段：周一到周日9:00-21:00；24小时内分配陪诊人员；服务人员在约定时间提前半小时到达医院", "condition": ""},
+            {"name": "住院安排协助", "limit": "1次/年", "content": "客户因患病需住院治疗时，在客户获得住院单后，协助预约安排医院床位", "standard": "预约时段：周一到周日9:00-21:00；4个工作小时内首次致电；T+7个工作日内安排完成", "condition": "医生开具的住院单"},
+            {"name": "住院照护", "limit": "1次/年", "content": "客户因为疾病或意外住院接受治疗后，为客户安排专人提供住院期间照护服务", "standard": "预约时段：周一到周日9:00-21:00；4个工作小时内首次致电；T+2个自然日内安排完成", "condition": "医生开具的住院单"},
+            {"name": "专家会诊", "limit": "1次/年", "content": "客户罹患或确诊保单内约定的重大疾病时，根据需求安排专家进行多学科会诊", "standard": "预约时段：周一到周日9:00-21:00；4个工作小时内首次致电；T+5个工作日完成会诊", "condition": "疑似或确诊重疾"},
+            {"name": "住院垫付", "limit": "不限次", "content": "客户因疾病或意外住院时，为客户安排专人上门探望，并在住院期间提供费用垫付服务", "standard": "服务时段：周一至周日9:00-18:00；2小时内首次致电；1个工作日内出具垫付评估", "condition": "医生开具的住院单"},
+            {"name": "出院安排协助", "limit": "1次/住院", "content": "客户出院时协助办理出院手续，安排出院交通，提供出院后康复指导", "standard": "预约时段：周一到周日9:00-21:00；4个工作小时内首次致电", "condition": ""}
+          ]
+        },
+        {
+          "scene": "院后康复",
+          "services": [
+            {"name": "远程康复指导", "limit": "1次/住院", "content": "为客户提供院后远程居家康复追踪及指导服务", "standard": "预约时段：周一到周日9:00-21:00；1个工作日内确认需求", "condition": ""}
+          ]
+        }
+      ]
+    },
+    "悦享版": {
+      "description": "中端医疗保障，在惠享版基础上增加先进药械服务",
+      "serviceScene": [
+        {
+          "scene": "院前就医",
+          "services": [
+            {"name": "图文问诊", "limit": "不限次", "content": "专科医生在线医疗及健康专业咨询", "standard": "服务时段：周一至周日全天；响应时效：60S内响应", "condition": ""}
+          ]
+        },
+        {
+          "scene": "院中治疗",
+          "services": [
+            {"name": "门诊预约协助", "limit": "1次/年", "content": "协助预约副主任及以上级别专家门诊", "standard": "同惠享版", "condition": ""},
+            {"name": "就医陪诊", "limit": "1次/年", "content": "全程陪伴就诊", "standard": "同惠享版", "condition": ""},
+            {"name": "住院安排协助", "limit": "1次/年", "content": "协助预约安排医院床位", "standard": "同惠享版", "condition": "医生开具的住院单"},
+            {"name": "住院照护", "limit": "1次/年", "content": "住院期间照护服务", "standard": "同惠享版", "condition": "医生开具的住院单"},
+            {"name": "专家会诊", "limit": "1次/年", "content": "多学科专家会诊", "standard": "同惠享版", "condition": "疑似或确诊重疾"},
+            {"name": "CAR-T就医协助", "limit": "1次/年", "content": "协助CAR-T疗法评估及就医安排", "standard": "4小时内响应；评估1个工作日；就医安排3个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "质重就医协助", "limit": "不限次", "content": "质子重离子疗法就医协助及垫付", "standard": "4小时内响应；评估5-7个工作日；门诊3-7个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "特药靶向检测协助", "limit": "不限次", "content": "安排健管专家提供靶向检测指导", "standard": "4小时内首次致电；T+1个工作日完成评估", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "院外药特药", "limit": "不限次", "content": "国内特药申请、院外购药及直付", "standard": "工作日9:00-21:00；用药合理性评估T+1个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "住院垫付", "limit": "不限次", "content": "住院费用垫付服务", "standard": "同惠享版", "condition": "医生开具的住院单"},
+            {"name": "出院安排协助", "limit": "1次/住院", "content": "协助办理出院手续", "standard": "同惠享版", "condition": ""}
+          ]
+        },
+        {
+          "scene": "院后康复",
+          "services": [
+            {"name": "线上康复指导", "limit": "1次/住院", "content": "院后远程居家康复指导", "standard": "同惠享版", "condition": ""}
+          ]
+        }
+      ]
+    },
+    "尊享版": {
+      "description": "中高端医疗保障，覆盖特需部/国际部，含海外特药",
+      "serviceScene": [
+        {
+          "scene": "院前就医",
+          "services": [
+            {"name": "在线问诊", "limit": "不限次", "content": "专科医生1V1在线医疗及健康专业咨询", "standard": "服务时段：周一至周日全天；响应时效：60S内响应", "condition": ""},
+            {"name": "门诊预约协助", "limit": "1次/年", "content": "协助预约副主任及以上级别专家门诊", "standard": "4个工作小时内首次致电；48小时内反馈", "condition": ""},
+            {"name": "就医陪诊", "limit": "1次/年", "content": "全程陪伴就诊", "standard": "24小时内分配陪诊人员", "condition": ""},
+            {"name": "高级门诊预约", "limit": "1次/年", "content": "点诊指定专家门诊预约", "standard": "4个工作小时内首次致电；T+7个工作日内安排", "condition": ""},
+            {"name": "高级陪诊", "limit": "1次/年", "content": "含接送的高级就医陪诊服务", "standard": "预约时段：周一到周日9:00-21:00；4个工作小时内首次致电", "condition": ""}
+          ]
+        },
+        {
+          "scene": "院中治疗",
+          "services": [
+            {"name": "住院安排协助", "limit": "1次/年", "content": "协助预约安排医院床位", "standard": "T+7个工作日内安排完成", "condition": "医生开具的住院单"},
+            {"name": "住院照护", "limit": "1次/年", "content": "住院期间照护服务", "standard": "T+2个自然日内安排", "condition": "医生开具的住院单"},
+            {"name": "手术安排", "limit": "1次/年", "content": "协助安排指定手术医生进行手术", "standard": "60S内IM响应；48小时有效反馈；T+5个工作日完成", "condition": "疑似或确诊重疾，医生开具住院单且未入院"},
+            {"name": "专家会诊", "limit": "1次/年", "content": "多学科专家会诊", "standard": "T+5个工作日完成", "condition": "疑似或确诊重疾"},
+            {"name": "CAR-T就医协助", "limit": "1次/年", "content": "CAR-T疗法评估及就医安排", "standard": "4小时内响应；评估1个工作日；就医安排3个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "质重就医协助", "limit": "不限次", "content": "质子重离子疗法就医协助及垫付", "standard": "4小时内响应；线上评估5-7个工作日；垫付审核T+1~3个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "特药靶向检测协助", "limit": "不限次", "content": "靶向检测指导服务", "standard": "T+1个工作日完成评估", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "国内特药申请", "limit": "不限次", "content": "特药及临床急需进口药品申请", "standard": "工作日9:00-21:00；用药合理性评估T+1个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "国内院外药购药", "limit": "不限次", "content": "院外购药路径规划及直付", "standard": "工作日9:00-21:00；T+1个工作日用药合理性评估", "condition": "医生开具的住院单"},
+            {"name": "海外特药申请", "limit": "不限次", "content": "海外特药专家评估→特药匹配→就医安排→全程直付", "standard": "周一到周日9:00-18:00；10个工作日内提供海外专家意见", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "一码垫付", "limit": "不限次", "content": "住院费用一码垫付服务", "standard": "工作日9:00-18:00；2小时内致电；1个工作日出评估", "condition": "医生开具的住院单"},
+            {"name": "一码直付", "limit": "不限次", "content": "特药及特疗费用直付服务", "standard": "工作日9:00-21:00；T+1个工作日审核", "condition": ""},
+            {"name": "出院安排协助", "limit": "1次/住院", "content": "办理出院手续", "standard": "4个工作小时内首次致电", "condition": ""}
+          ]
+        },
+        {
+          "scene": "院后康复",
+          "services": [
+            {"name": "上门康复护理", "limit": "1次/住院", "content": "院后居家康护指导书、上门康护服务", "standard": "T+2个自然日出具指导书", "condition": "医生开具的住院单"},
+            {"name": "康复门诊协助", "limit": "1次/年", "content": "协助预约康复科门诊", "standard": "4个工作小时内首次致电；48小时内反馈", "condition": "医生开具的住院单"},
+            {"name": "康复住院协助", "limit": "1次/年", "content": "推荐康复医院并协助住院安排", "standard": "4个工作小时内首次致电；48小时内反馈", "condition": "医生开具的住院单"}
+          ]
+        }
+      ]
+    },
+    "颐享版": {
+      "description": "高端医疗保障，覆盖全球/港澳台/全球除美，含直付服务",
+      "serviceScene": [
+        {
+          "scene": "院前就医",
+          "services": [
+            {"name": "在线问诊", "limit": "不限次", "content": "专科医生1V1在线医疗咨询", "standard": "60S内响应", "condition": ""},
+            {"name": "音视频问诊", "limit": "不限次", "content": "专科医生1v1语音/视频咨询，可在线诊断、处方开药", "standard": "周一至周日9:00-23:00；60S内响应", "condition": ""},
+            {"name": "门诊预约协助", "limit": "4次/年", "content": "协助预约副主任及以上级别专家门诊", "standard": "4个工作小时内首次致电", "condition": ""},
+            {"name": "就医陪诊", "limit": "4次/年", "content": "全程陪伴就诊", "standard": "24小时内分配陪诊人员", "condition": ""},
+            {"name": "高级门诊预约", "limit": "1次/年", "content": "点诊指定专家门诊预约", "standard": "T+7个工作日内安排", "condition": ""},
+            {"name": "臻享高级陪诊", "limit": "1次/年", "content": "含专车接送的高级陪诊服务", "standard": "4个工作小时内首次致电", "condition": ""},
+            {"name": "全球急难援助", "limit": "不限次", "content": "境外紧急医疗转运、医疗送返、入院担保、安排亲友探望等", "standard": "20分钟内沟通需求；30-60分钟内联系医疗机构", "condition": "离开常住地150公里以外或境外旅行≤90天"}
+          ]
+        },
+        {
+          "scene": "院中治疗",
+          "services": [
+            {"name": "住院安排协助", "limit": "1次/年", "content": "协助预约安排床位", "standard": "T+7个工作日内安排", "condition": "医生开具的住院单"},
+            {"name": "住院照护", "limit": "1次/年", "content": "住院期间照护", "standard": "T+2个自然日内安排", "condition": "医生开具的住院单"},
+            {"name": "手术安排", "limit": "1次/年", "content": "协助安排指定手术医生", "standard": "48小时有效反馈；T+5个工作日完成", "condition": "疑似或确诊重疾"},
+            {"name": "专家会诊", "limit": "1次/年", "content": "多学科专家会诊", "standard": "T+5个工作日完成", "condition": "疑似或确诊重疾"},
+            {"name": "海外就医协助", "limit": "不限次", "content": "海外直结医院就医预约及安排", "standard": "1个工作日内反馈；5个工作日内完成安排", "condition": "医生开具的住院单"},
+            {"name": "海外书面咨询", "limit": "1次/年", "content": "海外专家书面诊疗意见咨询", "standard": "接受需求后10个工作日内出具报告", "condition": "疑似或确诊重疾"},
+            {"name": "CAR-T就医协助", "limit": "1次/年", "content": "CAR-T疗法评估及就医安排", "standard": "4小时内响应；评估1个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "质重就医协助", "limit": "不限次", "content": "质子重离子就医协助", "standard": "4小时内响应", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "特药靶向检测协助", "limit": "不限次", "content": "靶向检测指导", "standard": "T+1个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "国内特药申请", "limit": "不限次", "content": "特药及临床急需进口药品申请", "standard": "工作日9:00-21:00", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "国内院外药购药", "limit": "不限次", "content": "院外购药路径及直付", "standard": "T+1个工作日评估", "condition": "医生开具的住院单"},
+            {"name": "海外特药申请", "limit": "不限次", "content": "海外特药评估→匹配→安排→直付", "standard": "10个工作日内提供海外专家意见", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "高端医疗垫付", "limit": "不限次", "content": "高端医疗费用垫付", "standard": "1个工作日内反馈", "condition": ""},
+            {"name": "高端医疗直付", "limit": "不限次", "content": "网络医院直结服务，出示保险卡即可就诊", "standard": "1个工作日内反馈；直付卡激活后使用", "condition": ""},
+            {"name": "出院安排协助", "limit": "1次/住院", "content": "办理出院手续", "standard": "4个工作小时内首次致电", "condition": ""}
+          ]
+        },
+        {
+          "scene": "院后康复",
+          "services": [
+            {"name": "上门康复护理", "limit": "1次/住院", "content": "居家康护指导书、上门康护", "standard": "T+2个自然日", "condition": "医生开具的住院单"},
+            {"name": "康复门诊协助", "limit": "1次/年", "content": "康复科门诊预约", "standard": "48小时内反馈", "condition": "医生开具的住院单"},
+            {"name": "康复住院协助", "limit": "1次/年", "content": "康复医院住院安排", "standard": "48小时内反馈", "condition": "医生开具的住院单"}
+          ]
+        }
+      ]
+    },
+    "加享版计划1": {
+      "description": "加享基础包，重点补充院中治疗服务（特药、特疗）",
+      "serviceScene": [
+        {
+          "scene": "院中治疗",
+          "services": [
+            {"name": "CAR-T就医协助", "limit": "1次/年", "content": "CAR-T药品订购协助，包括规划指定药房、签署用药协议、单采、制备、回输、监测等", "standard": "工作日9:00-21:00；4小时内响应；评估1个工作日；就医安排3个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "质重就医协助", "limit": "不限次", "content": "质子重离子线上评估、门诊预约协助、垫付服务", "standard": "就医协助：4小时内响应；线上评估5-7个工作日；质重垫付：T+1~3个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "特药靶向检测协助", "limit": "不限次", "content": "安排健管专家提供靶向及基因检测指导", "standard": "工作日9:00-21:00；T+1个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "国内特药申请", "limit": "不限次", "content": "特药及临床急需进口药品申请服务", "standard": "工作日9:00-21:00；用药合理性评估T+1个工作日", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "国内院外药购药", "limit": "不限次", "content": "外购药用药合理性预审、优选药房规划、直付结算", "standard": "工作日9:00-21:00；T+1个工作日评估", "condition": "医生开具的住院单"},
+            {"name": "海外特药申请", "limit": "不限次", "content": "专家评估→特药匹配→就医安排→全程直付", "standard": "周一到周日9:00-18:00；10个工作日内提供海外专家意见；5个工作日内完成就医安排", "condition": "确诊恶性肿瘤—重度"}
+          ]
+        }
+      ]
+    },
+    "加享版计划2": {
+      "description": "加享升级包，在计划1基础上增加院前就医服务",
+      "serviceScene": [
+        {
+          "scene": "院前就医",
+          "services": [
+            {"name": "高端门诊预约", "limit": "1次/年", "content": "指定专家门诊预约，可点诊", "standard": "周一至周日9:00-21:00；4小时内致电；48小时反馈；T+7个工作日内安排", "condition": ""},
+            {"name": "高端陪诊", "limit": "1次/年", "content": "含接送的高级就医陪诊", "standard": "周一到周日9:00-21:00；4小时内首次致电", "condition": ""},
+            {"name": "手术安排", "limit": "1次/年", "content": "协助安排指定手术医生", "standard": "周一至周日9:00-21:00；60S内IM响应；48小时反馈；T+5个工作日", "condition": "疑似或确诊重疾，医生开具住院单且未入院"}
+          ]
+        },
+        {
+          "scene": "院中治疗",
+          "services": [
+            {"name": "CAR-T就医协助", "limit": "1次/年", "content": "CAR-T疗法全流程协助", "standard": "同计划1", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "质重就医协助", "limit": "不限次", "content": "质子重离子就医协助及垫付", "standard": "同计划1", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "特药靶向检测协助", "limit": "不限次", "content": "靶向检测指导", "standard": "同计划1", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "国内特药申请", "limit": "不限次", "content": "特药及临床急需进口药品申请", "standard": "同计划1", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "国内院外药购药", "limit": "不限次", "content": "院外购药及直付", "standard": "同计划1", "condition": "医生开具的住院单"},
+            {"name": "海外特药申请", "limit": "不限次", "content": "海外特药全流程", "standard": "同计划1", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "一码直付", "limit": "不限次", "content": "特药特疗费用直付", "standard": "工作日9:00-21:00；T+1个工作日审核", "condition": ""}
+          ]
+        },
+        {
+          "scene": "院后康复",
+          "services": [
+            {"name": "上门康复护理", "limit": "1次/住院", "content": "居家康护指导书+上门康护", "standard": "T+2个自然日", "condition": "医生开具的住院单"}
+          ]
+        }
+      ]
+    },
+    "加享版计划345": {
+      "description": "加享尊享包，含全球急难援助、高端直付等顶级服务",
+      "serviceScene": [
+        {
+          "scene": "院前就医",
+          "services": [
+            {"name": "音视频问诊", "limit": "不限次", "content": "专科医生1v1语音/视频咨询", "standard": "周一至周日9:00-23:00；60S内响应", "condition": ""},
+            {"name": "门诊预约协助", "limit": "3次/年", "content": "副主任及以上级别专家门诊预约", "standard": "4小时内致电；48小时反馈；T+7个工作日内安排", "condition": ""},
+            {"name": "就医陪诊", "limit": "3次/年", "content": "全程陪伴就诊", "standard": "24小时内分配陪诊人员", "condition": ""},
+            {"name": "高端门诊预约", "limit": "1次/年", "content": "点诊指定专家门诊预约", "standard": "T+7个工作日内安排", "condition": ""},
+            {"name": "臻享高端陪诊", "limit": "1次/年", "content": "含专车接送的高端陪诊", "standard": "4小时内致电", "condition": ""},
+            {"name": "全球急难援助", "limit": "不限次", "content": "境外紧急医疗转运、送返、担保等", "standard": "20分钟内沟通；30-60分钟内联系医疗机构", "condition": "离开常住地150公里或境外旅行≤90天"}
+          ]
+        },
+        {
+          "scene": "院中治疗",
+          "services": [
+            {"name": "手术安排", "limit": "1次/年", "content": "指定手术医生安排", "standard": "48小时反馈；T+5个工作日", "condition": "疑似或确诊重疾"},
+            {"name": "海外就医协助", "limit": "不限次", "content": "海外直结医院就医预约及安排", "standard": "1个工作日内反馈；5个工作日内完成", "condition": "医生开具的住院单"},
+            {"name": "海外书面咨询", "limit": "1次/年", "content": "海外专家书面诊疗意见", "standard": "10个工作日内出具报告", "condition": "疑似或确诊重疾"},
+            {"name": "CAR-T就医协助", "limit": "1次/年", "content": "CAR-T全流程协助", "standard": "同计划1", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "质重就医协助", "limit": "不限次", "content": "质子重离子协助及垫付", "standard": "同计划1", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "特药靶向检测协助", "limit": "不限次", "content": "靶向检测指导", "standard": "同计划1", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "国内特药申请", "limit": "不限次", "content": "特药申请", "standard": "同计划1", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "国内院外药购药", "limit": "不限次", "content": "院外购药及直付", "standard": "同计划1", "condition": "医生开具的住院单"},
+            {"name": "海外特药申请", "limit": "不限次", "content": "海外特药全流程", "standard": "同计划1", "condition": "确诊恶性肿瘤—重度"},
+            {"name": "高端医疗直付", "limit": "不限次", "content": "网络医院出示保险卡直结", "standard": "1个工作日内反馈", "condition": ""}
+          ]
+        },
+        {
+          "scene": "院后康复",
+          "services": [
+            {"name": "上门康复护理", "limit": "1次/住院", "content": "居家康护指导书+上门康护", "standard": "T+2个自然日", "condition": "医生开具的住院单"},
+            {"name": "康复门诊协助", "limit": "1次/年", "content": "康复科门诊预约", "standard": "48小时内反馈", "condition": "医生开具的住院单"},
+            {"name": "康复住院协助", "limit": "1次/年", "content": "康复医院住院安排", "standard": "48小时内反馈", "condition": "医生开具的住院单"}
+          ]
+        }
+      ]
+    }
+  }
+}
