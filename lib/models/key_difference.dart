@@ -6,8 +6,8 @@ class KeyDifference {
 
   factory KeyDifference.fromJson(Map<String, dynamic> json) {
     return KeyDifference(
-      dimension: json['dimension'] as String,
-      detail: json['detail'] as String,
+      dimension: (json['dimension'] as String?) ?? '',
+      detail: (json['detail'] as String?) ?? '',
     );
   }
 }

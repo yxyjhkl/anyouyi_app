@@ -29,7 +29,13 @@ class _QueryPageState extends State<QueryPage> {
   }
 
   bool _isDrugQuery(String text) {
-    return text.contains('药品') || text.contains('药械') || text.contains('目录') || text.contains('清单') || text.contains('特药') || text.contains('药');
+    return text.contains('特药') ||
+        text.contains('药品') ||
+        text.contains('药械') ||
+        text.contains('药目录') ||
+        text.contains('药清单') ||
+        text.contains('靶向药') ||
+        text.contains('院外药');
   }
 
   void _search() {
@@ -75,6 +81,8 @@ class _QueryPageState extends State<QueryPage> {
   @override
   void dispose() {
     _controller.dispose();
+    _engine = null;
+    _knowledgeEngine = null;
     super.dispose();
   }
 
@@ -122,8 +130,8 @@ class _QueryPageState extends State<QueryPage> {
                 children: [
                   if (_result != null) _buildQueryResult(),
                   if (_knowledgeResult != null) _buildKnowledgeResult(),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
                       '💡 试试问：等待期多少天？CAR-T能报吗？惠享版和悦享版区别？保费怎么算？续保条件是什么？',
                       style: TextStyle(color: AppTheme.greyText, fontSize: 12),
@@ -200,16 +208,16 @@ class _QueryPageState extends State<QueryPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8)],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 8)],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          const Row(
             children: [
-              const Icon(Icons.smart_toy, color: AppTheme.primaryGreen, size: 20),
-              const SizedBox(width: 8),
-              const Text('权益查询', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+              Icon(Icons.smart_toy, color: AppTheme.primaryGreen, size: 20),
+              SizedBox(width: 8),
+              Text('权益查询', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
             ],
           ),
           const SizedBox(height: 10),
@@ -250,7 +258,7 @@ class _QueryPageState extends State<QueryPage> {
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
-              color: AppTheme.primaryGreen.withOpacity(0.1),
+              color: AppTheme.primaryGreen.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Text(
@@ -269,7 +277,7 @@ class _QueryPageState extends State<QueryPage> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
-              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8)],
+              boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 8)],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

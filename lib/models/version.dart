@@ -23,15 +23,15 @@ class InsuranceVersion {
 
   factory InsuranceVersion.fromJson(Map<String, dynamic> json) {
     return InsuranceVersion(
-      id: json['id'] as int,
-      name: json['name'] as String,
-      insuranceProduct: json['insuranceProduct'] as String,
-      versionDate: json['versionDate'] as String,
-      scenarios: json['scenarios'] as String,
-      benefitCount: json['benefitCount'] as int,
-      featuredService: json['featuredService'] as String,
-      targetAudience: json['targetAudience'] as String,
-      upgradeOrder: json['upgradeOrder'] as int,
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      name: (json['name'] as String?) ?? '',
+      insuranceProduct: (json['insuranceProduct'] as String?) ?? '',
+      versionDate: (json['versionDate'] as String?) ?? '',
+      scenarios: (json['scenarios'] as String?) ?? '',
+      benefitCount: (json['benefitCount'] as num?)?.toInt() ?? 0,
+      featuredService: (json['featuredService'] as String?) ?? '',
+      targetAudience: (json['targetAudience'] as String?) ?? '',
+      upgradeOrder: (json['upgradeOrder'] as num?)?.toInt() ?? 0,
     );
   }
 }

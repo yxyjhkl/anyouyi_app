@@ -46,6 +46,8 @@ class ProposalCalculator {
     required List<int> memberAges,
     required int familyCount,
   }) {
+    assert(!isJx || planId != null, 'isJx 为 true 时 planId 不能为空');
+
     final factor = familyFactor(familyCount);
 
     num? baseTotal;
@@ -62,14 +64,21 @@ class ProposalCalculator {
       baseRenewalAfter = baseRenewalTotal != null ? (baseRenewalTotal * factor).round() : null;
     }
 
-    final jxPlanId = isJx ? planId : null;
     final rates = memberAges.map((age) {
-      final pid = isJx ? jxPlanId! : planId;
-      return pid != null ? engine.lookupJiaxiangRate(age, pid) : engine.lookupRate(versionName, age);
+      if (isJx) {
+        return engine.lookupJiaxiangRate(age, planId!);
+      }
+      return planId != null
+          ? engine.lookupJiaxiangRate(age, planId)
+          : engine.lookupRate(versionName, age);
     }).toList();
     final renewalRates = memberAges.map((age) {
-      final pid = isJx ? jxPlanId! : planId;
-      return pid != null ? engine.lookupJiaxiangRenewalRate(age, pid) : engine.lookupRenewalRate(versionName, age);
+      if (isJx) {
+        return engine.lookupJiaxiangRenewalRate(age, planId!);
+      }
+      return planId != null
+          ? engine.lookupJiaxiangRenewalRate(age, planId)
+          : engine.lookupRenewalRate(versionName, age);
     }).toList();
     final rawTotal = rates.any((r) => r == null) ? null : rates.fold<num>(0, (s, r) => s + (r ?? 0));
     final rawRenewalTotal = renewalRates.any((r) => r == null) ? null : renewalRates.fold<num>(0, (s, r) => s + (r ?? 0));

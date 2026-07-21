@@ -53,9 +53,9 @@ void _registerFlutterErrorHandlers() {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(
+                const Text(
                   '请返回重试，若反复出现请联系开发者',
-                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -107,7 +107,7 @@ class _BootstrapLoaderState extends State<_BootstrapLoader> {
   late Future<_BootstrapResult> _future;
 
   Future<_BootstrapResult> _load() async {
-    await _repo.load();
+    final loadResult = await _repo.load();
     await _favRepo.load();
     await _themeP.load();
     final onboardingShown = await OnboardingPage.hasShown();
@@ -116,6 +116,7 @@ class _BootstrapLoaderState extends State<_BootstrapLoader> {
       favRepo: _favRepo,
       themeP: _themeP,
       onboardingShown: onboardingShown,
+      loadResult: loadResult,
     );
   }
 
@@ -166,6 +167,44 @@ class _BootstrapLoaderState extends State<_BootstrapLoader> {
         }
 
         final r = snapshot.data!;
+        if (!r.loadResult.success) {
+          return Scaffold(
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(32),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.warning_amber_rounded, size: 56, color: Colors.orange),
+                    const SizedBox(height: 16),
+                    const Text('部分数据加载失败', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 8),
+                    Text(
+                      '以下资源未能加载，可能影响部分功能：\n${r.loadResult.errors.join('\n')}',
+                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 20),
+                    ElevatedButton(
+                      onPressed: () => setState(() => _future = _load()),
+                      child: const Text('重试'),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(builder: (_) => _AppEntry(onboardingShown: r.onboardingShown)),
+                        );
+                      },
+                      child: const Text('继续使用'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+
         return MultiProvider(
           providers: [
             ChangeNotifierProvider.value(value: r.repo),
@@ -184,12 +223,14 @@ class _BootstrapResult {
   final FavoritesRepository favRepo;
   final ThemeProvider themeP;
   final bool onboardingShown;
+  final LoadResult loadResult;
 
   const _BootstrapResult({
     required this.repo,
     required this.favRepo,
     required this.themeP,
     required this.onboardingShown,
+    required this.loadResult,
   });
 }
 

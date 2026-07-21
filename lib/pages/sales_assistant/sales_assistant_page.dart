@@ -136,8 +136,7 @@ class _InfoCard extends StatelessWidget {
 
 class _ExpandableText extends StatefulWidget {
   final String text;
-  final int maxLines;
-  const _ExpandableText({required this.text, this.maxLines = 4});
+  const _ExpandableText({required this.text});
 
   @override
   State<_ExpandableText> createState() => _ExpandableTextState();
@@ -152,14 +151,14 @@ class _ExpandableTextState extends State<_ExpandableText> {
       children: [
         Text(
           widget.text,
-          maxLines: _expanded ? null : widget.maxLines,
+          maxLines: _expanded ? null : 4,
           overflow: _expanded ? null : TextOverflow.ellipsis,
           style: const TextStyle(fontSize: 14, color: AppTheme.darkText, height: 1.6),
         ),
         if (widget.text.length > 80) GestureDetector(
           onTap: () => setState(() => _expanded = !_expanded),
           child: Padding(
-            padding: EdgeInsets.only(top: 4),
+            padding: const EdgeInsets.only(top: 4),
             child: Text(_expanded ? '收起' : '展开全文', style: const TextStyle(fontSize: 13, color: AppTheme.primaryGreen)),
           ),
         ),
@@ -211,7 +210,7 @@ class _CustomerTypesTab extends StatelessWidget {
             const SizedBox(height: 8),
             Text('适用人群: ${ct.customerProfile}', style: const TextStyle(fontSize: 13, color: AppTheme.greyText)),
             const SizedBox(height: 6),
-            Text('核心需求:', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+            const Text('核心需求:', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
             ...ct.keyNeeds.map((n) => Padding(
               padding: const EdgeInsets.only(left: 8, top: 2),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -280,7 +279,7 @@ class _CustomerTypesTab extends StatelessWidget {
               Expanded(child: Text(c.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15))),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(color: Colors.orange.withOpacity(0.15), borderRadius: BorderRadius.circular(8)),
+                decoration: BoxDecoration(color: Colors.orange.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(8)),
                 child: Text(c.achievement, style: const TextStyle(fontSize: 12, color: Colors.orange, fontWeight: FontWeight.w500)),
               ),
             ]),
@@ -660,7 +659,7 @@ class _LoadingTab extends StatelessWidget {
 }
 
 class _BrochuresTab extends StatelessWidget {
-  const _BrochuresTab({super.key});
+  const _BrochuresTab();
 
   static const _brochureCount = 18;
   static const _imagesPerRow = 3;
@@ -763,7 +762,7 @@ class _TransitionScriptsTab extends StatelessWidget {
       children: [
         const _SectionHeader(title: 'E生保转介话术'),
         const SizedBox(height: 4),
-        Text('已有百万医疗的客户，如何引导配置重疾险和寿险', style: TextStyle(fontSize: 13, color: AppTheme.greyText)),
+        const Text('已有百万医疗的客户，如何引导配置重疾险和寿险', style: TextStyle(fontSize: 13, color: AppTheme.greyText)),
         const SizedBox(height: 12),
         Row(children: [
           _filterChip('转重疾', Colors.orange),
@@ -826,15 +825,15 @@ class _TransitionScriptCard extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Row(children: [
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('推荐产品', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppTheme.greyText)),
                 SizedBox(height: 2),
                 Text('平安E生保+重疾+寿险组合', style: TextStyle(fontSize: 12, color: AppTheme.primaryGreen)),
               ])),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('适用场景', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppTheme.greyText)),
-                SizedBox(height: 2),
-                Text(script.useCase, style: TextStyle(fontSize: 12, color: AppTheme.darkText)),
+                const Text('适用场景', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppTheme.greyText)),
+                const SizedBox(height: 2),
+                Text(script.useCase, style: const TextStyle(fontSize: 12, color: AppTheme.darkText)),
               ])),
             ]),
             const SizedBox(height: 10),

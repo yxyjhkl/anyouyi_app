@@ -26,7 +26,7 @@ class NotesPage extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 6)],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 6)],
       ),
       child: ExpansionTile(
         title: Text(cat.category, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppTheme.primaryGreen)),
@@ -34,7 +34,7 @@ class NotesPage extends StatelessWidget {
           return Container(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             decoration: BoxDecoration(
-              border: Border(top: BorderSide(color: Colors.grey.withOpacity(0.08))),
+              border: Border(top: BorderSide(color: Colors.grey.withValues(alpha: 0.08))),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -67,4 +67,10 @@ class FavoritesRepository extends ChangeNotifier {
     final json = jsonEncode(_items.map((f) => f.toJson()).toList());
     await prefs.setString(_key, json);
   }
+
+  @override
+  void dispose() {
+    // 当前为应用级单例，保留 dispose 以符合 ChangeNotifier 规范。
+    super.dispose();
+  }
 }

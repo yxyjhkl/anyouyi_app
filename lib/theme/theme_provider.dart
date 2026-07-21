@@ -63,4 +63,10 @@ class ThemeProvider extends ChangeNotifier {
   ThemeData buildTheme(Brightness brightness) {
     return AppTheme.buildTheme(primaryColor: primaryColor, brightness: brightness, fontScale: _fontScale);
   }
+
+  @override
+  void dispose() {
+    // 当前为应用级单例，保留 dispose 以符合 ChangeNotifier 规范。
+    super.dispose();
+  }
 }

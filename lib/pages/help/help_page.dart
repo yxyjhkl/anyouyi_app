@@ -12,43 +12,43 @@ class HelpPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          SectionHeader(title: '应用简介'),
-          SummaryCard(text: '安有医权益是一款面向平安人寿业务员的辅助工具，整合了e生保系列医疗险的产品信息、条款要点、销售话术、服务手册等内容，帮助您在展业过程中快速查询和对比产品信息。'),
-          SectionHeader(title: '底部导航说明'),
+          const SectionHeader(title: '应用简介'),
+          const SummaryCard(text: '安有医权益是一款面向平安人寿业务员的辅助工具，整合了e生保系列医疗险的产品信息、条款要点、销售话术、服务手册等内容，帮助您在展业过程中快速查询和对比产品信息。'),
+          const SectionHeader(title: '底部导航说明'),
           _navGuide('问答', Icons.chat, '智能问答引擎。输入关键词即可查询产品责任、运营规则、投保核保、药品目录等知识。支持版本对比和条款原文查询。'),
           _navGuide('对比', Icons.compare_arrows, '多版本横向对比。选择2-3个版本，可查看核心参数（等待期/犹豫期/投保年龄/保障区域）、药品和医院目录、保险责任逐项对比。'),
           _navGuide('首页', Icons.home, '版本总览。展示所有e生保系列版本卡片，点击可查看详情。顶部快捷入口可进入升级路径、费率查询、注意事项。'),
           _navGuide('销售', Icons.assistant, '销售助手。包含六大功能模块：分客群策略、话术速查、DRG解读、异议处理、服务对比、产品彩页。'),
           _navGuide('推荐', Icons.recommend, '产品推荐工具。通过问卷了解客户需求，系统自动推荐适合的版本和费率测算。'),
-          SectionHeader(title: '销售助手使用指南'),
+          const SectionHeader(title: '销售助手使用指南'),
           _featureGuide('分客群策略', '按客户类型（价格敏感型/追求稳定型/追求品质型/高端需求型）展示对应的推荐产品、话术、防守TIPS和真实案例。点击话术区域可展开全文。'),
           _featureGuide('话术速查', '按场景分类的话术库，涵盖社保普及、DRG切入、三忧三心框架、各客群方案讲解、企业获客等场景。直接复制使用。'),
           _featureGuide('DRG解读', 'DRG医保改革政策说明，包含背景数据、对患者的影响、商业医疗险的应对方案，可用于客户观念导入。'),
           _featureGuide('异议处理', '常见客户异议及应对思路。按类别展示，点击可查看完整应对策略。'),
           _featureGuide('服务对比', '安有医健康服务手册内容，按版本Tab切换。每个服务卡片显示名称、次数限额，点击弹出详情查看完整服务内容、服务标准（响应时效/完成时效）、启动条件。'),
           _featureGuide('彩页', 'e生保产品彩页图库。网格浏览，点击进入全屏翻页模式，支持双指缩放查看细节。'),
-          SectionHeader(title: '智能问答使用技巧'),
+          const SectionHeader(title: '智能问答使用技巧'),
           _bullet('直接输入产品名称（如"惠享版""尊享版"）查询版本信息'),
           _bullet('输入"等待期""犹豫期""责任免除"等关键词查询条款原文'),
           _bullet('输入"特药""目录""清单""药品"等关键词查询药械目录'),
           _bullet('输入"投保""核保""健康告知"等关键词查询投保规则'),
           _bullet('输入服务名称（如"在线问诊""住院垫付"）查询服务信息'),
-          SectionHeader(title: '版本对比使用技巧'),
+          const SectionHeader(title: '版本对比使用技巧'),
           _bullet('第一步：在对比页选择2-3个需要对比的版本'),
           _bullet('第二步：查看顶部核心参数区（等待期、犹豫期等）'),
           _bullet('第三步：滑动查看药品和医院目录对比'),
           _bullet('第四步：滑动查看保险责任逐项对比'),
           _bullet('提示：慧享版等待期90天、犹豫期20天，与其他版本不同，请特别注意'),
-          SectionHeader(title: '数据来源'),
-          SummaryCard(text: '本应用数据来源于平安人寿官方公开资料，包括：\n\n'
+          const SectionHeader(title: '数据来源'),
+          const SummaryCard(text: '本应用数据来源于平安人寿官方公开资料，包括：\n\n'
               '• 产品条款PDF（悦享2650/惠享594/尊享596/加享595/颐享597/易核26/尊享易核）\n'
               '• 安有医健康服务手册（惠享/悦享/尊享/颐享/加享3计划/尊享易核/易核26）\n'
               '• 产品资料库培训材料（销售逻辑/产品解读/DRG政策等）\n'
               '• Q&A问答规则列表\n'
               '• 药品和医院目录\n\n'
               '数据更新日期：2025年-2026年'),
-          SectionHeader(title: '版本记录'),
-          SummaryCard(text: 'v1.0 — 初始版本\n'
+          const SectionHeader(title: '版本记录'),
+          const SummaryCard(text: 'v1.0 — 初始版本\n'
               '• 产品列表与详情\n'
               '• 多版本对比\n'
               '• 智能问答\n'
@@ -84,7 +84,7 @@ class HelpPage extends StatelessWidget {
               '• 对比页多列滚动提示\n'
               '• 架构重构：公共组件库 + 统一数据加载 + 费率计算器模块化\n'
               '• 费率引擎完整单元测试覆盖'),
-          SectionHeader(title: '免责声明'),
+          const SectionHeader(title: '免责声明'),
           Card(
             margin: const EdgeInsets.only(bottom: 8),
             child: Container(
@@ -106,12 +106,12 @@ class HelpPage extends StatelessWidget {
               ),
             ),
           ),
-          SectionHeader(title: '作者信息'),
+          const SectionHeader(title: '作者信息'),
           Card(
             margin: const EdgeInsets.only(bottom: 8),
             child: Container(
               padding: const EdgeInsets.all(14),
-              child: Column(
+              child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   InfoRow(label: '作者', value: '何克霖'),

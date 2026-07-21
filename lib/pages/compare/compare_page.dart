@@ -99,9 +99,11 @@ class _ComparePageState extends State<ComparePage> {
       final dir = await getTemporaryDirectory();
       final file = File('${dir.path}/版本对比.png');
       await file.writeAsBytes(uint8List);
-      await Share.shareXFiles(
-        [XFile(file.path, mimeType: 'image/png')],
-        text: '${widget.selections.length}个版本对比 - 安有医权益',
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path, mimeType: 'image/png')],
+          text: '${widget.selections.length}个版本对比 - 安有医权益',
+        ),
       );
     } catch (e) {
       if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('分享失败')));
@@ -128,7 +130,6 @@ class _ColumnInfo {
   final VersionDirectory? dir;
   final InsuranceVersion? addonVersion;
   final String? addonPlan;
-  final VersionDirectory? addonDir;
 
   _ColumnInfo({
     required this.label,
@@ -136,7 +137,6 @@ class _ColumnInfo {
     this.dir,
     this.addonVersion,
     this.addonPlan,
-    this.addonDir,
   });
 }
 
@@ -357,8 +357,9 @@ class _CompareSelectPageState extends State<CompareSelectPage> {
                       Padding(
                         padding: const EdgeInsets.only(left: 56, right: 16),
                         child: DropdownButtonFormField<String>(
+                          key: ValueKey(_addonCtrl[v.id]),
                           decoration: const InputDecoration(labelText: '附加加享版（选填）', border: OutlineInputBorder(), contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8)),
-                          value: _addonCtrl[v.id],
+                          initialValue: _addonCtrl[v.id],
                           items: [
                             const DropdownMenuItem(value: null, child: Text('不附加', style: TextStyle(fontSize: 13))),
                             ..._jiaxiangPlans.map((p) => DropdownMenuItem(value: p['id'], child: Text(p['label']!, style: const TextStyle(fontSize: 13)))),

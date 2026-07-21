@@ -3,6 +3,9 @@ import 'package:provider/provider.dart';
 import '../../theme/theme_provider.dart';
 import '../../theme/app_theme.dart';
 
+// TODO: 迁移到 RadioGroup / Radio 新 API，当前保留 RadioListTile 以保证交互一致。
+// ignore_for_file: deprecated_member_use
+
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 

@@ -153,7 +153,7 @@ class _RateBrowserPageState extends State<RateBrowserPage> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        Text('岁', style: TextStyle(fontSize: 14, color: AppTheme.greyText)),
+                        const Text('岁', style: TextStyle(fontSize: 14, color: AppTheme.greyText)),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -281,7 +281,7 @@ class _RateBrowserPageState extends State<RateBrowserPage> {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: r.error != null ? Colors.red.shade200 : AppTheme.primaryGreen.withOpacity(0.3)),
+        side: BorderSide(color: r.error != null ? Colors.red.shade200 : AppTheme.primaryGreen.withValues(alpha: 0.3)),
       ),
       child: Container(
         width: double.infinity,
@@ -296,11 +296,11 @@ class _RateBrowserPageState extends State<RateBrowserPage> {
               )
             : Column(
                 children: [
-                  Text('每年保费', style: TextStyle(fontSize: 13, color: AppTheme.greyText)),
+                  const Text('每年保费', style: TextStyle(fontSize: 13, color: AppTheme.greyText)),
                   const SizedBox(height: 6),
                   Text('¥${r.rate!.toInt()}', style: const TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: AppTheme.primaryGreen)),
                   const SizedBox(height: 8),
-                  Text(r.tableLabel ?? '', style: TextStyle(fontSize: 13, color: AppTheme.greyText)),
+                  Text(r.tableLabel ?? '', style: const TextStyle(fontSize: 13, color: AppTheme.greyText)),
                 ],
               ),
       ),

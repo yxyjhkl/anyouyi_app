@@ -72,7 +72,7 @@ class _VersionDetailPageState extends State<VersionDetailPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 10)],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -132,7 +132,7 @@ class _VersionDetailPageState extends State<VersionDetailPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 6)],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 6)],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,7 +157,7 @@ class _VersionDetailPageState extends State<VersionDetailPage> {
             return Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
-                border: Border(bottom: BorderSide(color: Colors.grey.withOpacity(0.1))),
+                border: Border(bottom: BorderSide(color: Colors.grey.withValues(alpha: 0.1))),
               ),
               child: Row(
                 children: [
@@ -174,7 +174,7 @@ class _VersionDetailPageState extends State<VersionDetailPage> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: vb.frequency == '—' ? Colors.grey.withOpacity(0.1) : AppTheme.lightGreen,
+                      color: vb.frequency == '—' ? Colors.grey.withValues(alpha: 0.1) : AppTheme.lightGreen,
                       borderRadius: BorderRadius.circular(6),
                     ),
                     child: Text(
@@ -202,9 +202,11 @@ class _VersionDetailPageState extends State<VersionDetailPage> {
       final dir = await getTemporaryDirectory();
       final file = File('${dir.path}/${widget.version.name}.png');
       await file.writeAsBytes(bytes);
-      await Share.shareXFiles(
-        [XFile(file.path, mimeType: 'image/png')],
-        text: '${widget.version.name} - 安有医权益',
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path, mimeType: 'image/png')],
+          text: '${widget.version.name} - 安有医权益',
+        ),
       );
     } catch (e) {
       if (context.mounted) {

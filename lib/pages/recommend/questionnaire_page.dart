@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:collection/collection.dart';
 import '../../data/data_repository.dart';
 import '../../models/version.dart';
 import '../../theme/app_theme.dart';
@@ -50,25 +51,53 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
     });
   }
 
-  InsuranceVersion? _findByName(String name) {
+  InsuranceVersion? _findByName(String keyword) {
     final repo = context.read<DataRepository>();
-    try { return repo.versions.firstWhere((v) => v.name == name); } catch (_) { return null; }
+    return repo.versions.firstWhereOrNull((v) => v.name.contains(keyword));
   }
 
   void _recommend() {
+    final repo = context.read<DataRepository>();
     InsuranceVersion? result;
 
     if (_health == 1) {
-      result = _budget == 2 ? _findByName('尊享易核版') : _findByName('易核版');
+      // 健康异常/慢病：优先易核系列
+      result = _budget == 2 ? _findByName('尊享易核') : _findByName('易核');
     } else if (_focus == 1) {
-      result = _budget == 2 ? _findByName('加享版-计划3/4/5') : _findByName('加享版-计划1');
+      // 关注特疗补充：加享版
+      result = _budget == 2 ? _findByName('加享') : _findByName('加享');
     } else if (_overseas == 0 || _budget == 2) {
-      result = _budget == 2 ? _findByName('颐享版') : _findByName('尊享版');
+      // 需要海外就医或旗舰预算：颐享/尊享
+      result = _budget == 2 ? _findByName('颐享') : _findByName('尊享');
     } else {
-      result = _budget == 2 ? _findByName('尊享版') : _findByName('惠享版');
+      // 默认：预算高选尊享，否则惠享
+      result = _budget == 2 ? _findByName('尊享') : _findByName('惠享');
     }
 
+    // 兜底：若按名称未找到，则按权益数量/特性选择最接近的版本。
+    result ??= _fallbackRecommend(repo);
+
     setState(() => _recommended = result);
+  }
+
+  InsuranceVersion? _fallbackRecommend(DataRepository repo) {
+    final versions = repo.versions;
+    if (versions.isEmpty) return null;
+
+    if (_health == 1) {
+      return versions.firstWhereOrNull((v) => v.name.contains('易核')) ??
+          versions.firstWhereOrNull((v) => v.name.contains('尊享'));
+    }
+    if (_overseas == 0 || _budget == 2) {
+      return versions.firstWhereOrNull((v) => v.name.contains('颐享')) ??
+          versions.firstWhereOrNull((v) => v.name.contains('尊享'));
+    }
+    if (_budget == 0) {
+      return versions.firstWhereOrNull((v) => v.name.contains('惠享')) ??
+          versions.reduce((a, b) => a.benefitCount < b.benefitCount ? a : b);
+    }
+    return versions.firstWhereOrNull((v) => v.name.contains('尊享')) ??
+        versions.reduce((a, b) => a.benefitCount > b.benefitCount ? a : b);
   }
 
   @override
@@ -103,7 +132,7 @@ class _QuestionnairePageState extends State<QuestionnairePage> {
                     onPressed: () => _select(i),
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
-                      side: BorderSide(color: AppTheme.primaryGreen.withOpacity(0.3)),
+                      side: BorderSide(color: AppTheme.primaryGreen.withValues(alpha: 0.3)),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
                     child: Text(_options[_step][i], style: const TextStyle(fontSize: 16)),

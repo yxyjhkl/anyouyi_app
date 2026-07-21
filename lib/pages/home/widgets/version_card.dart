@@ -25,7 +25,7 @@ class VersionCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             gradient: LinearGradient(
               colors: [
-                AppTheme.primaryGreen.withOpacity(0.08),
+                AppTheme.primaryGreen.withValues(alpha: 0.08),
                 Colors.white,
               ],
               begin: Alignment.topLeft,

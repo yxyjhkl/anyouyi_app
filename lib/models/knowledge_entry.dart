@@ -19,13 +19,18 @@ class KnowledgeEntry {
 
   factory KnowledgeEntry.fromJson(Map<String, dynamic> json) {
     return KnowledgeEntry(
-      id: json['id'] as String,
-      category: json['category'] as String,
-      keywords: List<String>.from((json['keywords'] as List?) ?? []),
-      question: json['question'] as String,
-      answer: json['answer'] as String,
-      products: List<String>.from((json['products'] as List?) ?? []),
+      id: (json['id'] as String?) ?? '',
+      category: (json['category'] as String?) ?? '',
+      keywords: _toStringList(json['keywords']),
+      question: (json['question'] as String?) ?? '',
+      answer: (json['answer'] as String?) ?? '',
+      products: _toStringList(json['products']),
       scope: (json['scope'] as String?) ?? '',
     );
+  }
+
+  static List<String> _toStringList(dynamic value) {
+    if (value is! List) return [];
+    return value.map((e) => e?.toString() ?? '').where((s) => s.isNotEmpty).toList();
   }
 }

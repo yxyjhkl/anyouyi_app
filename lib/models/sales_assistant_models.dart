@@ -1,3 +1,8 @@
+List<String> _toStringList(dynamic value) {
+  if (value is! List) return [];
+  return value.map((e) => e?.toString() ?? '').where((s) => s.isNotEmpty).toList();
+}
+
 class SalesAssistantData {
   final List<CustomerType> customerTypes;
   final List<SalesScript> scripts;
@@ -19,22 +24,22 @@ class SalesAssistantData {
 
   factory SalesAssistantData.fromJson(Map<String, dynamic> json) {
     return SalesAssistantData(
-      customerTypes: (json['customerTypes'] as List)
-          .map((e) => CustomerType.fromJson(e))
-          .toList(),
-      scripts: (json['scripts'] as List)
-          .map((e) => SalesScript.fromJson(e))
-          .toList(),
-      drgGuide: DrgGuide.fromJson(json['drgGuide']),
-      objections: (json['objections'] as List)
-          .map((e) => Objection.fromJson(e))
-          .toList(),
-      serviceComparison: ServiceComparison.fromJson(json['serviceComparison']),
-      topAgentCases: (json['topAgentCases'] as List)
-          .map((e) => TopAgentCase.fromJson(e))
-          .toList(),
+      customerTypes: (json['customerTypes'] as List?)
+          ?.map((e) => CustomerType.fromJson(e is Map<String, dynamic> ? e : {}))
+          .toList() ?? [],
+      scripts: (json['scripts'] as List?)
+          ?.map((e) => SalesScript.fromJson(e is Map<String, dynamic> ? e : {}))
+          .toList() ?? [],
+      drgGuide: DrgGuide.fromJson(json['drgGuide'] is Map<String, dynamic> ? json['drgGuide'] : {}),
+      objections: (json['objections'] as List?)
+          ?.map((e) => Objection.fromJson(e is Map<String, dynamic> ? e : {}))
+          .toList() ?? [],
+      serviceComparison: ServiceComparison.fromJson(json['serviceComparison'] is Map<String, dynamic> ? json['serviceComparison'] : {}),
+      topAgentCases: (json['topAgentCases'] as List?)
+          ?.map((e) => TopAgentCase.fromJson(e is Map<String, dynamic> ? e : {}))
+          .toList() ?? [],
       transitionScripts: (json['transitionScripts'] as List?)
-          ?.map((e) => TransitionScript.fromJson(e))
+          ?.map((e) => TransitionScript.fromJson(e is Map<String, dynamic> ? e : {}))
           .toList() ?? [],
     );
   }
@@ -69,21 +74,21 @@ class CustomerType {
 
   factory CustomerType.fromJson(Map<String, dynamic> json) {
     return CustomerType(
-      type: json['type'] as String,
-      icon: json['icon'] as String,
-      color: json['color'] as String,
-      description: json['description'] as String,
-      recommendedProducts: json['recommendedProducts'] as String,
-      customerProfile: json['customerProfile'] as String,
-      keyNeeds: (json['keyNeeds'] as List?)?.cast<String>() ?? [],
-      salesScript: json['salesScript'] as String,
+      type: (json['type'] as String?) ?? '',
+      icon: (json['icon'] as String?) ?? '',
+      color: (json['color'] as String?) ?? '',
+      description: (json['description'] as String?) ?? '',
+      recommendedProducts: (json['recommendedProducts'] as String?) ?? '',
+      customerProfile: (json['customerProfile'] as String?) ?? '',
+      keyNeeds: _toStringList(json['keyNeeds']),
+      salesScript: (json['salesScript'] as String?) ?? '',
       defenseTips: (json['defenseTips'] as List?)
-          ?.map((e) => DefenseTip.fromJson(e))
+          ?.map((e) => DefenseTip.fromJson(e is Map<String, dynamic> ? e : {}))
           .toList() ?? [],
-      caseStudy: json['caseStudy'] != null
+      caseStudy: json['caseStudy'] is Map<String, dynamic>
           ? CustomerCase.fromJson(json['caseStudy'])
           : null,
-      caseStudyDetail: json['caseStudyDetail'] as String?,
+      caseStudyDetail: (json['caseStudyDetail'] as String?) ?? '',
     );
   }
 }
@@ -96,8 +101,8 @@ class DefenseTip {
 
   factory DefenseTip.fromJson(Map<String, dynamic> json) {
     return DefenseTip(
-      question: json['question'] as String,
-      answer: json['answer'] as String,
+      question: (json['question'] as String?) ?? '',
+      answer: (json['answer'] as String?) ?? '',
     );
   }
 }
@@ -117,10 +122,10 @@ class CustomerCase {
 
   factory CustomerCase.fromJson(Map<String, dynamic> json) {
     return CustomerCase(
-      name: json['name'] as String,
+      name: (json['name'] as String?) ?? '',
       age: json['age']?.toString(),
-      profile: json['profile'] as String?,
-      approach: json['approach'] as String,
+      profile: (json['profile'] as String?) ?? '',
+      approach: (json['approach'] as String?) ?? '',
     );
   }
 }
@@ -140,10 +145,10 @@ class SalesScript {
 
   factory SalesScript.fromJson(Map<String, dynamic> json) {
     return SalesScript(
-      scenario: json['scenario'] as String,
-      category: json['category'] as String,
-      summary: json['summary'] as String,
-      content: json['content'] as String,
+      scenario: (json['scenario'] as String?) ?? '',
+      category: (json['category'] as String?) ?? '',
+      summary: (json['summary'] as String?) ?? '',
+      content: (json['content'] as String?) ?? '',
     );
   }
 }
@@ -165,11 +170,11 @@ class DrgGuide {
 
   factory DrgGuide.fromJson(Map<String, dynamic> json) {
     return DrgGuide(
-      summary: json['summary'] as String,
-      whatIsDRG: json['whatIsDRG'] as String,
-      backgroundData: (json['backgroundData'] as List?)?.cast<String>() ?? [],
-      impactOnPatients: (json['impactOnPatients'] as List?)?.cast<String>() ?? [],
-      howInsuranceHelps: (json['howInsuranceHelps'] as List?)?.cast<String>() ?? [],
+      summary: (json['summary'] as String?) ?? '',
+      whatIsDRG: (json['whatIsDRG'] as String?) ?? '',
+      backgroundData: _toStringList(json['backgroundData']),
+      impactOnPatients: _toStringList(json['impactOnPatients']),
+      howInsuranceHelps: _toStringList(json['howInsuranceHelps']),
     );
   }
 }
@@ -189,10 +194,10 @@ class Objection {
 
   factory Objection.fromJson(Map<String, dynamic> json) {
     return Objection(
-      question: json['question'] as String,
-      category: json['category'] as String,
-      keyPoint: json['keyPoint'] as String,
-      responses: (json['responses'] as List?)?.cast<String>() ?? [],
+      question: (json['question'] as String?) ?? '',
+      category: (json['category'] as String?) ?? '',
+      keyPoint: (json['keyPoint'] as String?) ?? '',
+      responses: _toStringList(json['responses']),
     );
   }
 }
@@ -212,14 +217,14 @@ class ServiceComparison {
 
   factory ServiceComparison.fromJson(Map<String, dynamic> json) {
     return ServiceComparison(
-      description: json['description'] as String,
-      versionOrder: (json['versionOrder'] as List?)?.cast<String>() ?? [],
+      description: (json['description'] as String?) ?? '',
+      versionOrder: _toStringList(json['versionOrder']),
       versionDescriptions:
           (json['versionDescriptions'] as Map<String, dynamic>?)?.map(
-        (k, v) => MapEntry(k, v as String),
+        (k, v) => MapEntry(k, v?.toString() ?? ''),
       ) ?? {},
       serviceItems: (json['serviceItems'] as List?)
-          ?.map((e) => ServiceItem.fromJson(e))
+          ?.map((e) => ServiceItem.fromJson(e is Map<String, dynamic> ? e : {}))
           .toList() ?? [],
     );
   }
@@ -232,11 +237,11 @@ class ServiceItem {
   ServiceItem({required this.name, required this.values});
 
   factory ServiceItem.fromJson(Map<String, dynamic> json) {
-    final name = json['name'] as String;
+    final name = (json['name'] as String?) ?? '';
     final values = <String, String>{};
     for (final entry in json.entries) {
       if (entry.key != 'name') {
-        values[entry.key] = entry.value as String;
+        values[entry.key] = entry.value?.toString() ?? '';
       }
     }
     return ServiceItem(name: name, values: values);
@@ -258,10 +263,10 @@ class TopAgentCase {
 
   factory TopAgentCase.fromJson(Map<String, dynamic> json) {
     return TopAgentCase(
-      name: json['name'] as String,
-      achievement: json['achievement'] as String,
-      approach: json['approach'] as String,
-      detail: json['detail'] as String,
+      name: (json['name'] as String?) ?? '',
+      achievement: (json['achievement'] as String?) ?? '',
+      approach: (json['approach'] as String?) ?? '',
+      detail: (json['detail'] as String?) ?? '',
     );
   }
 }
@@ -270,10 +275,11 @@ class ServiceManual {
   final Map<String, VersionServiceManual> versions;
   ServiceManual({required this.versions});
   factory ServiceManual.fromJson(Map<String, dynamic> json) {
+    final versions = json['versions'];
     return ServiceManual(
-      versions: (json['versions'] as Map<String, dynamic>).map(
-        (k, v) => MapEntry(k, VersionServiceManual.fromJson(v)),
-      ),
+      versions: versions is Map<String, dynamic>
+          ? versions.map((k, v) => MapEntry(k, VersionServiceManual.fromJson(v is Map<String, dynamic> ? v : {})))
+          : {},
     );
   }
 }
@@ -284,10 +290,10 @@ class VersionServiceManual {
   VersionServiceManual({required this.description, required this.serviceScene});
   factory VersionServiceManual.fromJson(Map<String, dynamic> json) {
     return VersionServiceManual(
-      description: json['description'] as String,
-      serviceScene: (json['serviceScene'] as List)
-          .map((e) => ServiceScene.fromJson(e))
-          .toList(),
+      description: (json['description'] as String?) ?? '',
+      serviceScene: (json['serviceScene'] as List?)
+          ?.map((e) => ServiceScene.fromJson(e is Map<String, dynamic> ? e : {}))
+          .toList() ?? [],
     );
   }
 }
@@ -298,10 +304,10 @@ class ServiceScene {
   ServiceScene({required this.scene, required this.services});
   factory ServiceScene.fromJson(Map<String, dynamic> json) {
     return ServiceScene(
-      scene: json['scene'] as String,
-      services: (json['services'] as List)
-          .map((e) => ManualService.fromJson(e))
-          .toList(),
+      scene: (json['scene'] as String?) ?? '',
+      services: (json['services'] as List?)
+          ?.map((e) => ManualService.fromJson(e is Map<String, dynamic> ? e : {}))
+          .toList() ?? [],
     );
   }
 }
@@ -321,11 +327,11 @@ class ManualService {
   });
   factory ManualService.fromJson(Map<String, dynamic> json) {
     return ManualService(
-      name: json['name'] as String,
-      limit: json['limit'] as String,
-      content: json['content'] as String,
-      standard: json['standard'] as String,
-      condition: json['condition'] as String,
+      name: (json['name'] as String?) ?? '',
+      limit: (json['limit'] as String?) ?? '',
+      content: (json['content'] as String?) ?? '',
+      standard: (json['standard'] as String?) ?? '',
+      condition: (json['condition'] as String?) ?? '',
     );
   }
 }
@@ -351,13 +357,13 @@ class TransitionScript {
 
   factory TransitionScript.fromJson(Map<String, dynamic> json) {
     return TransitionScript(
-      scenario: json['scenario'] as String,
-      scenarioType: json['scenarioType'] as String,
-      summary: json['summary'] as String,
-      content: json['content'] as String,
-      keyPoints: (json['keyPoints'] as List?)?.cast<String>() ?? [],
-      recommendedProducts: json['recommendedProducts'] as String,
-      useCase: json['useCase'] as String,
+      scenario: (json['scenario'] as String?) ?? '',
+      scenarioType: (json['scenarioType'] as String?) ?? '',
+      summary: (json['summary'] as String?) ?? '',
+      content: (json['content'] as String?) ?? '',
+      keyPoints: _toStringList(json['keyPoints']),
+      recommendedProducts: (json['recommendedProducts'] as String?) ?? '',
+      useCase: (json['useCase'] as String?) ?? '',
     );
   }
 }

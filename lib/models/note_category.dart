@@ -6,8 +6,8 @@ class NoteItem {
 
   factory NoteItem.fromJson(Map<String, dynamic> json) {
     return NoteItem(
-      title: json['title'] as String,
-      content: json['content'] as String,
+      title: (json['title'] as String?) ?? '',
+      content: (json['content'] as String?) ?? '',
     );
   }
 }
@@ -20,10 +20,10 @@ class NoteCategory {
 
   factory NoteCategory.fromJson(Map<String, dynamic> json) {
     return NoteCategory(
-      category: json['category'] as String,
-      items: (json['items'] as List)
-          .map((e) => NoteItem.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      category: (json['category'] as String?) ?? '',
+      items: (json['items'] as List?)
+          ?.map((e) => NoteItem.fromJson(e is Map<String, dynamic> ? e : {}))
+          .toList() ?? [],
     );
   }
 }

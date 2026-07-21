@@ -21,14 +21,14 @@ class UpgradeStep {
 
   factory UpgradeStep.fromJson(Map<String, dynamic> json) {
     return UpgradeStep(
-      order: json['order'] as int,
-      versionId: json['versionId'] as int?,
-      baseVersionId: json['baseVersionId'] as int?,
-      addonVersionId: json['addonVersionId'] as int?,
-      action: json['action'] as String,
-      newServices: json['newServices'] as String?,
-      description: json['description'] as String?,
-      audience: json['audience'] as String,
+      order: (json['order'] as num?)?.toInt() ?? 0,
+      versionId: (json['versionId'] as num?)?.toInt(),
+      baseVersionId: (json['baseVersionId'] as num?)?.toInt(),
+      addonVersionId: (json['addonVersionId'] as num?)?.toInt(),
+      action: (json['action'] as String?) ?? '',
+      newServices: (json['newServices'] as String?) ?? '',
+      description: (json['description'] as String?) ?? '',
+      audience: (json['audience'] as String?) ?? '',
     );
   }
 }
@@ -42,11 +42,11 @@ class UpgradePath {
 
   factory UpgradePath.fromJson(Map<String, dynamic> json) {
     return UpgradePath(
-      pathName: json['pathName'] as String,
-      description: json['description'] as String,
-      steps: (json['steps'] as List)
-          .map((e) => UpgradeStep.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      pathName: (json['pathName'] as String?) ?? '',
+      description: (json['description'] as String?) ?? '',
+      steps: (json['steps'] as List?)
+          ?.map((e) => UpgradeStep.fromJson(e is Map<String, dynamic> ? e : {}))
+          .toList() ?? [],
     );
   }
 }

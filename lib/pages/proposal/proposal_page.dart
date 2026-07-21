@@ -131,7 +131,7 @@ class _ProposalPageState extends State<ProposalPage> {
                   title: const Text('附加加享版', style: TextStyle(fontWeight: FontWeight.bold)),
                   subtitle: const Text('补充特药/CAR-T/高端服务等保障'),
                   value: _addJiaxiang,
-                  activeColor: AppTheme.primaryGreen,
+                  activeThumbColor: AppTheme.primaryGreen,
                   onChanged: (v) => setState(() { _addJiaxiang = v; if (!v) _selectedPlan = null; }),
                   contentPadding: EdgeInsets.zero,
                 ),
@@ -146,8 +146,9 @@ class _ProposalPageState extends State<ProposalPage> {
               ],
               const SizedBox(height: 12),
               DropdownButtonFormField<int>(
+                key: ValueKey(_familyCount),
                 decoration: const InputDecoration(labelText: '家庭成员被保人数', border: OutlineInputBorder()),
-                value: _familyCount,
+                initialValue: _familyCount,
                 items: const [
                   DropdownMenuItem(value: 1, child: Text('1人（费率因子×1）')),
                   DropdownMenuItem(value: 2, child: Text('2人（费率因子×0.95）')),
@@ -164,9 +165,10 @@ class _ProposalPageState extends State<ProposalPage> {
               const SizedBox(height: 12),
               if (_familyCount == 1)
                 DropdownButtonFormField<int?>(
+                  key: ValueKey(_members[0]),
                   decoration: const InputDecoration(labelText: '客户年龄', border: OutlineInputBorder()),
                   items: [const DropdownMenuItem<int?>(value: null, child: Text('请选择')), ..._ages.map((a) => DropdownMenuItem<int?>(value: a, child: Text('$a岁')))],
-                  value: _members[0],
+                  initialValue: _members[0],
                   onChanged: (v) => setState(() => _members[0] = v),
                   validator: (v) => v == null ? '请选择年龄' : null,
                 ),
@@ -180,9 +182,10 @@ class _ProposalPageState extends State<ProposalPage> {
                       Padding(
                         padding: EdgeInsets.only(bottom: i < _familyCount - 1 ? 12 : 8),
                         child: DropdownButtonFormField<int?>(
+                          key: ValueKey(i < _members.length ? _members[i] : null),
                           decoration: InputDecoration(labelText: '成员${i + 1}年龄', border: const OutlineInputBorder()),
                           items: [const DropdownMenuItem<int?>(value: null, child: Text('请选择')), ..._ages.map((a) => DropdownMenuItem<int?>(value: a, child: Text('$a岁')))],
-                          value: i < _members.length ? _members[i] : null,
+                          initialValue: i < _members.length ? _members[i] : null,
                           onChanged: (v) => setState(() { if (i < _members.length) _members[i] = v; }),
                           validator: (v) => v == null ? '请选择年龄' : null,
                         ),
@@ -281,7 +284,12 @@ class _ProposalPageState extends State<ProposalPage> {
       final dir = await getTemporaryDirectory();
       final file = File('${dir.path}/产品建议书.png');
       await file.writeAsBytes(bytes);
-      await Share.shareXFiles([XFile(file.path, mimeType: 'image/png')], text: '平安E生保产品建议书');
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path, mimeType: 'image/png')],
+          text: '平安E生保产品建议书',
+        ),
+      );
     } catch (_) {
       if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('分享失败')));
     }
@@ -422,7 +430,7 @@ class _ProposalPageState extends State<ProposalPage> {
             ),
           ),
           const SizedBox(height: 16),
-          Center(child: Text('愿您和家人健康平安，生活无忧。\n风雨路上，平安与您同行。', textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: AppTheme.primaryGreen, fontStyle: FontStyle.italic, height: 1.6))),
+          const Center(child: Text('愿您和家人健康平安，生活无忧。\n风雨路上，平安与您同行。', textAlign: TextAlign.center, style: TextStyle(fontSize: 13, color: AppTheme.primaryGreen, fontStyle: FontStyle.italic, height: 1.6))),
         ],
       ),
     );
@@ -452,7 +460,7 @@ class _ProposalPageState extends State<ProposalPage> {
           ],
         ),
         const SizedBox(height: 10),
-        Text('产品建议书', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.primaryGreen)),
+        const Text('产品建议书', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.primaryGreen)),
         const SizedBox(height: 4),
         Text('${version.insuranceProduct}（${version.versionDate}）', style: const TextStyle(fontSize: 11, color: AppTheme.greyText)),
       ],

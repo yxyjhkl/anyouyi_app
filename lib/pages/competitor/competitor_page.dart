@@ -177,23 +177,23 @@ class _CompetitorPageState extends State<CompetitorPage> {
   }
 
   Widget _buildIntroCard() {
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+    return const Card(
+      margin: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
                 Icon(Icons.compare_arrows, color: AppTheme.primaryGreen, size: 20),
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
                 Text('对比说明',
-                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.darkText)),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppTheme.darkText)),
               ],
             ),
-            const SizedBox(height: 8),
-            const Text(
+            SizedBox(height: 8),
+            Text(
               '本页面汇总了市面上主流百万医疗产品的核心保障维度与增值服务对比，'
               '帮助保险顾问和客户全面了解各产品之间的差异，做出更明智的选择。'
               '滑动表格可查看全部产品的详细对比信息；下方可选择具体的平安产品作为对比基准。',
@@ -256,7 +256,7 @@ class _CompetitorPageState extends State<CompetitorPage> {
       width: width,
       child: Container(
         padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           border: Border(right: BorderSide(color: Colors.white24)),
         ),
         child: Text(
@@ -340,11 +340,11 @@ class _CompetitorPageState extends State<CompetitorPage> {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             color: AppTheme.lightGreen,
-            child: Row(
+            child: const Row(
               children: [
                 Icon(Icons.star, color: AppTheme.primaryGreen, size: 18),
-                const SizedBox(width: 6),
-                const Text('与平安产品对比',
+                SizedBox(width: 6),
+                Text('与平安产品对比',
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: AppTheme.primaryGreen)),
               ],
             ),
@@ -353,7 +353,8 @@ class _CompetitorPageState extends State<CompetitorPage> {
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
             child: DropdownButtonFormField<String>(
-              value: _baseProductId,
+              key: ValueKey(_baseProductId),
+              initialValue: _baseProductId,
               decoration: const InputDecoration(
                 labelText: '选择对比基准（平安产品）',
                 border: OutlineInputBorder(),
@@ -374,7 +375,7 @@ class _CompetitorPageState extends State<CompetitorPage> {
             child: Text(
               '以下对比以「$baseLabel」为基准，逐项分析各产品在各维度上的相对优劣势。'
               '绿色条目表示该维度优于基准产品，红色表示劣于基准产品。',
-              style: TextStyle(fontSize: 11, color: AppTheme.greyText, height: 1.4),
+              style: const TextStyle(fontSize: 11, color: AppTheme.greyText, height: 1.4),
             ),
           ),
           ...comparisons.map((dc) => _buildComparisonCard(dc, baseLabel)),
@@ -403,9 +404,9 @@ class _CompetitorPageState extends State<CompetitorPage> {
               children: [
                 Text(dc.label, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: AppTheme.darkText)),
                 const Spacer(),
-                Text('$baseLabel: ', style: TextStyle(fontSize: 10, color: AppTheme.greyText)),
+                Text('$baseLabel: ', style: const TextStyle(fontSize: 10, color: AppTheme.greyText)),
                 Flexible(
-                  child: Text(dc.baseValue, style: TextStyle(fontSize: 10, color: AppTheme.primaryGreen)),
+                  child: Text(dc.baseValue, style: const TextStyle(fontSize: 10, color: AppTheme.primaryGreen)),
                 ),
               ],
             ),

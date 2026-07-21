@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:collection/collection.dart';
 import '../models/version.dart';
 import '../models/benefit.dart';
 import '../models/service_info.dart';
@@ -9,6 +10,16 @@ import '../models/upgrade_path.dart';
 import '../models/key_difference.dart';
 import '../models/knowledge_entry.dart';
 import '../models/version_directory.dart';
+
+/// 数据加载结果，用于启动流程判断是全部成功还是部分失败。
+class LoadResult {
+  final bool success;
+  final List<String> errors;
+
+  const LoadResult({required this.success, required this.errors});
+
+  static const ok = LoadResult(success: true, errors: []);
+}
 
 class DataRepository extends ChangeNotifier {
   List<InsuranceVersion> _versions = [];
@@ -24,64 +35,97 @@ class DataRepository extends ChangeNotifier {
   Map<String, dynamic>? _serviceManualRaw;
   Map<String, dynamic>? _competitorRaw;
 
-  List<InsuranceVersion> get versions => _versions;
-  List<Benefit> get benefits => _benefits;
-  List<KeyDifference> get keyDifferences => _keyDifferences;
-  List<UpgradePath> get upgradePaths => _upgradePaths;
-  List<NoteCategory> get notes => _notes;
-  List<KnowledgeEntry> get knowledgeEntries => _knowledgeEntries;
-  List<VersionDirectory> get versionDirectories => _versionDirectories;
-  Map<String, dynamic> get rates => _rates;
+  List<InsuranceVersion> get versions => List.unmodifiable(_versions);
+  List<Benefit> get benefits => List.unmodifiable(_benefits);
+  List<KeyDifference> get keyDifferences => List.unmodifiable(_keyDifferences);
+  List<UpgradePath> get upgradePaths => List.unmodifiable(_upgradePaths);
+  List<NoteCategory> get notes => List.unmodifiable(_notes);
+  List<KnowledgeEntry> get knowledgeEntries => List.unmodifiable(_knowledgeEntries);
+  List<VersionDirectory> get versionDirectories => List.unmodifiable(_versionDirectories);
+  Map<String, dynamic> get rates => Map.unmodifiable(_rates);
   Map<String, dynamic>? get salesAssistantRaw => _salesAssistantRaw;
   Map<String, dynamic>? get serviceManualRaw => _serviceManualRaw;
   Map<String, dynamic>? get competitorRaw => _competitorRaw;
 
-  Future<void> load() async {
-    _versions = await _loadJson('assets/data/versions.json', (e) => InsuranceVersion.fromJson(e));
-    _benefits = await _loadJson('assets/data/benefits.json', (e) => Benefit.fromJson(e));
-    _serviceInfos = await _loadJson('assets/data/service_info.json', (e) => ServiceInfo.fromJson(e));
-    _keyDifferences = await _loadJson('assets/data/key_differences.json', (e) => KeyDifference.fromJson(e));
-    _upgradePaths = await _loadJson('assets/data/upgrade_paths.json', (e) => UpgradePath.fromJson(e));
-    _notes = await _loadJson('assets/data/notes.json', (e) => NoteCategory.fromJson(e));
-    _knowledgeEntries = await _loadJson('assets/data/knowledge_base.json', (e) => KnowledgeEntry.fromJson(e));
-    _versionDirectories = await _loadJson('assets/data/version_directories.json', (e) => VersionDirectory.fromJson(e));
-    final ratesStr = await rootBundle.loadString('assets/data/rates/rates.json');
-    _rates = json.decode(ratesStr) as Map<String, dynamic>;
-    _salesAssistantRaw = await _loadRawMap('assets/data/sales_assistant.json');
-    _serviceManualRaw = await _loadRawMap('assets/data/service_manual.json');
-    _competitorRaw = await _loadRawMap('assets/data/competitor_comparison.json');
+  /// 并行加载所有 asset，单个文件失败不会导致启动崩溃。
+  /// 返回 [LoadResult]，调用方可据此提示“部分数据加载失败”。
+  Future<LoadResult> load() async {
+    final errors = <String>[];
+
+    Future<List<T>> _safeLoad<T>(
+      String path,
+      T Function(Map<String, dynamic>) fromJson,
+    ) async {
+      try {
+        return await _loadJson(path, fromJson);
+      } catch (e, stack) {
+        errors.add('$path: $e');
+        debugPrint('[DataRepository] 加载失败 $path\n$e\n$stack');
+        return [];
+      }
+    }
+
+    Future<Map<String, dynamic>?> _safeLoadMap(String path) async {
+      try {
+        return await _loadRawMap(path);
+      } catch (e, stack) {
+        errors.add('$path: $e');
+        debugPrint('[DataRepository] 加载失败 $path\n$e\n$stack');
+        return null;
+      }
+    }
+
+    await Future.wait([
+      _safeLoad('assets/data/versions.json', InsuranceVersion.fromJson)
+        .then((v) => _versions = v),
+      _safeLoad('assets/data/benefits.json', Benefit.fromJson)
+        .then((v) => _benefits = v),
+      _safeLoad('assets/data/service_info.json', ServiceInfo.fromJson)
+        .then((v) => _serviceInfos = v),
+      _safeLoad('assets/data/key_differences.json', KeyDifference.fromJson)
+        .then((v) => _keyDifferences = v),
+      _safeLoad('assets/data/upgrade_paths.json', UpgradePath.fromJson)
+        .then((v) => _upgradePaths = v),
+      _safeLoad('assets/data/notes.json', NoteCategory.fromJson)
+        .then((v) => _notes = v),
+      _safeLoad('assets/data/knowledge_base.json', KnowledgeEntry.fromJson)
+        .then((v) => _knowledgeEntries = v),
+      _safeLoad('assets/data/version_directories.json', VersionDirectory.fromJson)
+        .then((v) => _versionDirectories = v),
+      _safeLoadMap('assets/data/rates/rates.json')
+        .then((v) => _rates = v ?? {}),
+      _safeLoadMap('assets/data/sales_assistant.json')
+        .then((v) => _salesAssistantRaw = v),
+      _safeLoadMap('assets/data/service_manual.json')
+        .then((v) => _serviceManualRaw = v),
+      _safeLoadMap('assets/data/competitor_comparison.json')
+        .then((v) => _competitorRaw = v),
+    ]);
+
     notifyListeners();
+    return errors.isEmpty
+        ? LoadResult.ok
+        : LoadResult(success: false, errors: errors);
   }
 
   Future<List<T>> _loadJson<T>(String path, T Function(Map<String, dynamic>) fromJson) async {
     final jsonString = await rootBundle.loadString(path);
-    final list = json.decode(jsonString) as List;
-    return list.map((e) => fromJson(e as Map<String, dynamic>)).toList();
+    final list = json.decode(jsonString) as List?;
+    return list?.map((e) => fromJson(e is Map<String, dynamic> ? e : {})).toList() ?? [];
   }
 
   Future<Map<String, dynamic>?> _loadRawMap(String path) async {
-    try {
-      final str = await rootBundle.loadString(path);
-      return json.decode(str) as Map<String, dynamic>;
-    } catch (_) {
-      return null;
-    }
+    final str = await rootBundle.loadString(path);
+    final decoded = json.decode(str);
+    return decoded is Map<String, dynamic> ? decoded : null;
   }
 
   VersionDirectory? getDirectoryByVersionId(int id) {
-    try {
-      return _versionDirectories.firstWhere((d) => d.versionId == id);
-    } catch (_) {
-      return null;
-    }
+    return _versionDirectories.firstWhereOrNull((d) => d.versionId == id);
   }
 
   InsuranceVersion? getVersionById(int id) {
-    try {
-      return _versions.firstWhere((v) => v.id == id);
-    } catch (_) {
-      return null;
-    }
+    return _versions.firstWhereOrNull((v) => v.id == id);
   }
 
   List<Benefit> getBenefitsByVersionId(int versionId) {
@@ -102,11 +146,7 @@ class DataRepository extends ChangeNotifier {
   }
 
   String? getProvider(String serviceName) {
-    try {
-      return _serviceInfos.firstWhere((s) => s.serviceName == serviceName).provider;
-    } catch (_) {
-      return null;
-    }
+    return _serviceInfos.firstWhereOrNull((s) => s.serviceName == serviceName)?.provider;
   }
 
   List<InsuranceVersion> searchService(String keyword) {
@@ -127,5 +167,11 @@ class DataRepository extends ChangeNotifier {
       if (b.scenario.isNotEmpty) set.add(b.scenario);
     }
     return set.toList()..sort();
+  }
+
+  @override
+  void dispose() {
+    // 当前为应用级单例，但保留 dispose 以符合 ChangeNotifier 规范。
+    super.dispose();
   }
 }

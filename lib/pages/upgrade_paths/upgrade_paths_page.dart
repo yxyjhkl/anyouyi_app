@@ -21,9 +21,9 @@ class UpgradePathsPage extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(color: AppTheme.lightGreen, borderRadius: BorderRadius.circular(10)),
-            child: Row(children: [
-              const Icon(Icons.lightbulb, color: AppTheme.primaryGreen),
-              const SizedBox(width: 8),
+            child: const Row(children: [
+              Icon(Icons.lightbulb, color: AppTheme.primaryGreen),
+              SizedBox(width: 8),
               Expanded(child: Text('从基础保障到全面高端，3 条升级路径满足不同客户需求', style: TextStyle(fontSize: 13, color: AppTheme.primaryGreen))),
             ]),
           ),

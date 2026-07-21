@@ -20,7 +20,6 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final repo = context.watch<DataRepository>();
     final versions = repo.versions;
-    final favs = context.watch<FavoritesRepository>();
 
     return Scaffold(
       appBar: AppBar(
@@ -60,92 +59,7 @@ class HomePage extends StatelessWidget {
                     onRates: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RateBrowserPage())),
                     onHelp: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HelpPage())),
                   ),
-                  if (favs.items.isNotEmpty) ...[
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-                      child: Row(children: [
-                        const Icon(Icons.star, size: 16, color: Colors.amber),
-                        const SizedBox(width: 6),
-                        const Text('我的收藏', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: AppTheme.darkText)),
-                        const Spacer(),
-                        GestureDetector(
-                          onTap: () => {},
-                          child: Text('${favs.items.length}项', style: const TextStyle(fontSize: 12, color: AppTheme.greyText)),
-                        ),
-                      ]),
-                    ),
-                    SizedBox(
-                      height: 80,
-                      child: ListView.separated(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        itemCount: favs.items.length,
-                        separatorBuilder: (_, __) => const SizedBox(width: 8),
-                        itemBuilder: (_, i) {
-                          final f = favs.items[i];
-                          return GestureDetector(
-                            onTap: () {
-                              if (f.type == '版本') {
-                                final v = repo.getVersionById(int.tryParse(f.id) ?? -1);
-                                if (v != null) {
-                                  Navigator.push(context, MaterialPageRoute(builder: (_) => VersionDetailPage(version: v)));
-                                }
-                              }
-                            },
-                            child: Container(
-                              width: 140,
-                              padding: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: Colors.amber.withValues(alpha: 0.08),
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: Colors.amber.withValues(alpha: 0.2)),
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(children: [
-                                    const Icon(Icons.star, size: 12, color: Colors.amber),
-                                    const SizedBox(width: 4),
-                                    Expanded(child: Text(f.type, style: const TextStyle(fontSize: 10, color: AppTheme.greyText), overflow: TextOverflow.ellipsis)),
-                                  ]),
-                                  const SizedBox(height: 4),
-                                  Text(f.title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500), maxLines: 2, overflow: TextOverflow.ellipsis),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ] else ...[
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-                      child: Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.grey[50],
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: Colors.grey[200]!),
-                        ),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.star_border, size: 22, color: AppTheme.greyText),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Text('暂无收藏', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppTheme.darkText)),
-                                  const SizedBox(height: 2),
-                                  Text('浏览产品详情时点击星标即可收藏', style: TextStyle(fontSize: 12, color: Colors.grey[500])),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                  const _FavoritesSection(),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
                     child: Row(children: [
@@ -163,6 +77,108 @@ class HomePage extends StatelessWidget {
                 ],
               ),
             ),
+    );
+  }
+}
+
+class _FavoritesSection extends StatelessWidget {
+  const _FavoritesSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final favs = context.watch<FavoritesRepository>();
+
+    if (favs.items.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.grey[50],
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: Colors.grey[200]!),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.star_border, size: 22, color: AppTheme.greyText),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('暂无收藏', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppTheme.darkText)),
+                    const SizedBox(height: 2),
+                    Text('浏览产品详情时点击星标即可收藏', style: TextStyle(fontSize: 12, color: Colors.grey[500])),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+          child: Row(children: [
+            const Icon(Icons.star, size: 16, color: Colors.amber),
+            const SizedBox(width: 6),
+            const Text('我的收藏', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: AppTheme.darkText)),
+            const Spacer(),
+            GestureDetector(
+              onTap: () => {},
+              child: Text('${favs.items.length}项', style: const TextStyle(fontSize: 12, color: AppTheme.greyText)),
+            ),
+          ]),
+        ),
+        SizedBox(
+          height: 80,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            itemCount: favs.items.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            itemBuilder: (context, i) {
+              final f = favs.items[i];
+              return GestureDetector(
+                onTap: () {
+                  if (f.type == '版本') {
+                    final repo = context.read<DataRepository>();
+                    final v = repo.getVersionById(int.tryParse(f.id) ?? -1);
+                    if (v != null) {
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => VersionDetailPage(version: v)));
+                    }
+                  }
+                },
+                child: Container(
+                  width: 140,
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.amber.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.amber.withValues(alpha: 0.2)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(children: [
+                        const Icon(Icons.star, size: 12, color: Colors.amber),
+                        const SizedBox(width: 4),
+                        Expanded(child: Text(f.type, style: const TextStyle(fontSize: 10, color: AppTheme.greyText), overflow: TextOverflow.ellipsis)),
+                      ]),
+                      const SizedBox(height: 4),
+                      Text(f.title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500), maxLines: 2, overflow: TextOverflow.ellipsis),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }

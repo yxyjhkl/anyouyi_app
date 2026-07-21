@@ -60,6 +60,7 @@ Map<String, dynamic> _mockRates() => {
     // Table 0: basic first-time 0-65
     [
       {'age': '0-5', 'values': [2152, 3605, 1843, 3087, 1112, 1863]},
+      {'age': '30', 'values': [2200, 3650, 1900, 3150, 1150, 1900]},
     ],
     // Table 1: basic first-time 66+
     [
@@ -68,6 +69,7 @@ Map<String, dynamic> _mockRates() => {
     // Table 2: renewal (all ages)
     [
       {'age': '0-5', 'values': [8, 13, 9, 15, 35, 35]},
+      {'age': '30', 'values': [9, 14, 10, 16, 36, 36]},
     ],
   ],
   '易核版': [
@@ -333,7 +335,7 @@ void main() {
     test('基本部分 30岁首次有医保', () {
       final r = engine.query(const RateQueryParam(version: '尊享易核版', age: 30));
       expect(r.error, isNull);
-      expect(r.rate, 2152);
+      expect(r.rate, 2200);
     });
 
     test('基本部分 66岁首次有医保', () {
@@ -345,7 +347,7 @@ void main() {
     test('基本部分 30岁续保有医保', () {
       final r = engine.query(const RateQueryParam(version: '尊享易核版', age: 30, policyType: '续保'));
       expect(r.error, isNull);
-      expect(r.rate, 8);
+      expect(r.rate, 9);
     });
 
     test('可选部分返回错误', () {
@@ -445,6 +447,20 @@ void main() {
       ]});
       final r = engine.query(const RateQueryParam(version: '惠享版', age: 30, gender: '男'));
       expect(r.rate, isNull);
+      expect(r.error, isNotNull);
+    });
+
+    test('年龄区间未命中返回错误而非兜底', () {
+      engine.loadFromData({'悦享版': [
+        [
+          {'age': '0-5', 'values': [100, 200, 300, 400, 500, 600, 700, 800]},
+          {'age': '31-35', 'values': [110, 210, 310, 410, 510, 610, 710, 810]},
+        ],
+      ]});
+      // 30 岁不在任何区间（0-5 与 31-35 之间），应返回错误而不是 rows.last。
+      final r = engine.query(const RateQueryParam(version: '悦享版', age: 30));
+      expect(r.rate, isNull);
+      expect(r.error, contains('年龄'));
     });
   });
 

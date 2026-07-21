@@ -71,7 +71,7 @@ class _RateQueryPageState extends State<RateQueryPage> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
-              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 6)],
+              boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 6)],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,7 +81,8 @@ class _RateQueryPageState extends State<RateQueryPage> {
                 Consumer<DataRepository>(
                   builder: (context, repo, child) {
                     return DropdownButtonFormField<String>(
-                      value: _selectedVersionName,
+                      key: ValueKey(_selectedVersionName),
+                      initialValue: _selectedVersionName,
                       decoration: InputDecoration(
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -100,7 +101,8 @@ class _RateQueryPageState extends State<RateQueryPage> {
                 const Text('选择年龄', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<int>(
-                  value: _selectedAge,
+                  key: ValueKey(_selectedAge),
+                  initialValue: _selectedAge,
                   decoration: InputDecoration(
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -117,7 +119,8 @@ class _RateQueryPageState extends State<RateQueryPage> {
                 const Text('性别', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                 const SizedBox(height: 8),
                 DropdownButtonFormField<String>(
-                  value: _selectedGender,
+                  key: ValueKey(_selectedGender),
+                  initialValue: _selectedGender,
                   decoration: InputDecoration(
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -140,7 +143,7 @@ class _RateQueryPageState extends State<RateQueryPage> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primaryGreen,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      disabledBackgroundColor: Colors.grey.withOpacity(0.2),
+                      disabledBackgroundColor: Colors.grey.withValues(alpha: 0.2),
                     ),
                     child: const Text('查询费率', style: TextStyle(color: Colors.white, fontSize: 16)),
                   ),
@@ -159,7 +162,7 @@ class _RateQueryPageState extends State<RateQueryPage> {
                       children: [
                         Text(_selectedVersionName ?? '', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                         const SizedBox(height: 8),
-                        Text('${_selectedAge}岁 · ${_selectedGender}', style: TextStyle(color: AppTheme.greyText, fontSize: 13)),
+                        Text('${_selectedAge}岁 · ${_selectedGender}', style: const TextStyle(color: AppTheme.greyText, fontSize: 13)),
                         const SizedBox(height: 4),
                         Text(_rateResult!, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.primaryGreen)),
                       ],
